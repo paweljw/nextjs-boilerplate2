@@ -1,4 +1,4 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "installCommand": "npm ci --userconfig=/dev/null --registry=https://registry.npmjs.org/"
+  "installCommand": "npm ci --userconfig=/dev/null --registry=https://registry.npmjs.org/ --loglevel=verbose"
 }
