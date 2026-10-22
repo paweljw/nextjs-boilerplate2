@@ -1,10 +1,9 @@
 import { trace } from "@opentelemetry/api";
-
-const QA_RUN_ID = /^[A-Za-z0-9_-]{1,80}$/;
+import { parseQaRunId } from "../../../lib/qa-run-id.ts";
 
 export function GET(request: Request) {
-  const qaRunId = new URL(request.url).searchParams.get("qa_run_id");
-  if (!qaRunId || !QA_RUN_ID.test(qaRunId)) {
+  const qaRunId = parseQaRunId(request);
+  if (!qaRunId) {
     return Response.json({ error: "Invalid qa_run_id" }, { status: 400 });
   }
 
